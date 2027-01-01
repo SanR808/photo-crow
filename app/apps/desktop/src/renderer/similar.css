@@ -1,0 +1,48 @@
+.modal-dialog[data-testid="similar"] .modal-content { overflow: auto; }
+.similar-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.similar-bar .btn:first-of-type { margin-left: auto; }
+.similar-bar select {
+  margin: 0 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-canvas);
+}
+.similar-distance { color: var(--accent-hover); font-variant-numeric: tabular-nums; }
+.similar-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.similar-card { min-width: 0; overflow-wrap: anywhere; }
+.similar-card h2 { font-weight: 600; margin: 8px 0 2px; }
+.similar-preview {
+  height: clamp(125px, 32vh, 390px);
+  display: grid;
+  place-items: center;
+  background: var(--surface-canvas);
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+.similar-preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.similar-card dl {
+  margin-top: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 12px;
+}
+.similar-card dt { color: var(--text-muted); }
+.similar-card dd { white-space: pre-wrap; max-height: 88px; overflow: auto; }
+
+.modal-dialog[data-testid="similar"] { width: min(940px, calc(100vw - 32px)); }
+.similar-step { color: var(--accent-hover); }
+.similar-target, .similar-option { display: flex; align-items: baseline; gap: 7px; padding-block: 3px; }
+.similar-target { margin-top: 5px; color: var(--text-muted); cursor: pointer; }
+.similar-target:has(:checked) { color: var(--accent-hover); font-weight: 600; }
+.similar-option input, .similar-target input { accent-color: var(--accent); flex: none; }
+.similar-option small { font-size: 12px; color: var(--text-muted); }
+.similar-footer { border-top: 1px solid var(--border-strong); padding-top: 10px; overflow-wrap: anywhere; }
+.similar-footer strong { color: var(--accent-hover); }
+.similar-footer .modal-text { margin-top: 4px; }
+.modal-dialog[data-testid="similar"] [role="alert"] { color: var(--status-err); }
+@media (max-height: 850px) {
+  .similar-preview { height: clamp(120px, 23vh, 200px); }
+}

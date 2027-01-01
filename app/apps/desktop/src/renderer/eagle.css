@@ -1,0 +1,30 @@
+.eagle-progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.eagle-counts {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.eagle-counts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.eagle-counts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.eagle-counts div:first-child {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-radius: 5px;
+  border: none;
+  font-weight: 600;
+}

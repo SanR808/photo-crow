@@ -1,0 +1,12 @@
+{
+  "name": "@photo-crow/desktop",
+  "version": "1.0.1",
+  "private": true,
+  "dependencies": {
+    "@photo-crow/shared-types": "*",
+    "@photo-crow/storage": "*",
+    "react": "^19",
+    "react-dom": "^19",
+    "zustand": "^5"
+  }
+}

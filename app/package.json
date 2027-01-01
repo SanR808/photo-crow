@@ -1,0 +1,64 @@
+{
+  "name": "photo-crow",
+  "productName": "Photo Crow",
+  "description": "Локальная медиатека Photo Crow. Органайзер референсов для художников.",
+  "author": "Photo Crow",
+  "version": "1.0.1",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "main": "out/main/index.js",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "repo:audit": "node scripts/repo-audit.mjs",
+    "demo:record": "node scripts/record-demo.mjs",
+    "test:r1": "node --test --test-reporter=spec prototypes/r1/recovery.test.mjs",
+    "runtime": "node node_modules/electron/install.js",
+    "fixtures": "node scripts/fixtures.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "electron-vite build",
+    "prestart": "npm run build",
+    "start": "electron .",
+    "dist:win": "npm run build && node scripts/package-win.mjs",
+    "dist:mac": "node scripts/package-mac.mjs",
+    "dist:linux": "node scripts/package-linux.mjs",
+    "postdist:win": "node scripts/changes.mjs --build",
+    "dist:win:portable": "node scripts/package-portable.mjs",
+    "dist:ext:firefox": "node scripts/package-firefox.mjs",
+    "changes": "node scripts/changes.mjs",
+    "issues": "node scripts/issues.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test:installed": "playwright test"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "better-sqlite3": "13.2.0",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "4.2.1",
+    "@playwright/test": "latest",
+    "@tailwindcss/vite": "^4",
+    "@types/better-sqlite3": "latest",
+    "@types/node": "^26",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "playwright": "latest",
+    "tailwindcss": "^4",
+    "typescript": "^6",
+    "vite": "^8",
+    "vitest": "latest"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0",
+    "@ffprobe-installer/win32-x64": "5.1.0"
+  }
+}

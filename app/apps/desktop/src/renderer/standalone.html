@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Crow</title>
+  <link rel="stylesheet" href="./standalone.css">
+</head>
+<body>
+  <main id="stage">
+    <img id="image" draggable="false" alt="" hidden>
+  </main>
+  <div class="handle"></div>
+  <button id="close" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <div id="status" role="status"></div>
+  <footer hidden>
+    <button id="zoom-out" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+    </button>
+    <output id="zoom"></output>
+    <button id="zoom-in" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+    </button>
+    <button id="fit" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+    </button>
+    <button id="save" hidden type="button"></button>
+  </footer>
+  <script type="module" src="./standalone.ts"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "@photo-crow/storage",
+  "version": "1.0.1",
+  "private": true,
+  "types": "src/index.ts",
+  "dependencies": {
+    "@photo-crow/shared-types": "*"
+  }
+}

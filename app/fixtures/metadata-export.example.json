@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "vaultId": "cc2ccb74-18ba-4b21-91aa-2eff033b3471",
+  "vaultName": "Пример",
+  "exportedAt": "2026-12-26T12:00:00.000Z",
+  "assets": [
+    {
+      "id": "019b3b00-0000-7000-8000-000000000001",
+      "relPath": "2026/12/plate.png",
+      "fileName": "plate.png",
+      "ext": "png",
+      "mediaKind": "image",
+      "mimeType": "image/png",
+      "fileSize": 83555,
+      "width": 960,
+      "height": 540,
+      "durationMs": null,
+      "sha256": "1a951556f7435f8a64bcf77b078cff1d22dda2438e67fcfc6b2971d0a25b11c3",
+      "contentRev": 1,
+      "status": "ok",
+      "isTrashed": false,
+      "trashedAt": null,
+      "reviewedAt": null,
+      "rating": 4,
+      "title": "Эскиз",
+      "author": "Алиса",
+      "notes": "Проверить свет",
+      "addedAt": 1798286400000,
+      "createdAt": 1798286400000,
+      "modifiedAt": 1798286400000,
+      "folderIds": [
+        "019b3b00-0000-7000-8000-000000000002"
+      ],
+      "tags": [
+        {
+          "id": "019b3b00-0000-7000-8000-000000000003",
+          "name": "Свет",
+          "source": "user",
+          "confidence": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "019b3b00-0000-7000-8000-000000000004",
+          "url": "https://example.invalid/plate",
+          "domain": "example.invalid",
+          "author": "Алиса",
+          "kind": "page",
+          "isPrimary": true,
+          "addedAt": 1798286400000
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "id": "019b3b00-0000-7000-8000-000000000002",
+      "parentId": null,
+      "name": "Эскизы",
+      "description": "",
+      "color": null,
+      "icon": null,
+      "sortOrder": 0,
+      "createdAt": 1798286400000
+    }
+  ],
+  "tags": [
+    {
+      "id": "019b3b00-0000-7000-8000-000000000003",
+      "name": "Свет",
+      "nameNorm": "свет",
+      "groupId": "019b3b00-0000-7000-8000-000000000005",
+      "color": null,
+      "createdAt": 1798286400000
+    }
+  ],
+  "tagGroups": [
+    {
+      "id": "019b3b00-0000-7000-8000-000000000005",
+      "name": "Детали",
+      "nameNorm": "детали",
+      "color": null,
+      "sortOrder": 0
+    }
+  ],
+  "sources": [
+    {
+      "id": "019b3b00-0000-7000-8000-000000000004",
+      "assetId": "019b3b00-0000-7000-8000-000000000001",
+      "url": "https://example.invalid/plate",
+      "domain": "example.invalid",
+      "author": "Алиса",
+      "kind": "page",
+      "isPrimary": true,
+      "addedAt": 1798286400000
+    }
+  ],
+  "extensions": {
+    "folderMemberships": {
+      "version": 1,
+      "items": [
+        {
+          "assetId": "019b3b00-0000-7000-8000-000000000001",
+          "folderId": "019b3b00-0000-7000-8000-000000000002",
+          "addedAt": 1798286400000
+        }
+      ]
+    },
+    "smartFolders": {
+      "version": 1,
+      "items": [
+        {
+          "id": "019b3b00-0000-7000-8000-000000000006",
+          "name": "Горизонтальные эскизы",
+          "color": "#5399CC",
+          "icon": "star",
+          "sortOrder": 0,
+          "createdAt": 1798286400000,
+          "query": {
+            "version": 1,
+            "scope": "folder",
+            "folderId": "019b3b00-0000-7000-8000-000000000002",
+            "includeSubfolders": true,
+            "match": "all",
+            "conditions": [
+              {"field":"orientation","op":"eq","value":"landscape"},
+              {"field":"domain","op":"eq","value":"example.invalid"},
+              {"field":"format","op":"eq","value":"png"},
+              {"field":"tag","op":"eq","value":"019b3b00-0000-7000-8000-000000000003"},
+              {"field":"rating","op":"gte","value":4},
+              {"field":"color","op":"near","value":{"hex":"#457CA4","tolerance":0.05}}
+            ],
+            "sort": "rating_desc"
+          }
+        }
+      ]
+    }
+  }
+}

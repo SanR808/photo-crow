@@ -1,0 +1,13 @@
+.grid-canvas:is([data-layout="justified"], [data-layout="grid"]) :is(.card-img, .card-video canvas, .gif-cover) {
+  object-fit: contain;
+}
+
+.hover-preview {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+  background: var(--surface-panel);
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 28%, transparent);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16), 0 12px 34px rgba(0, 0, 0, 0.36);
+}

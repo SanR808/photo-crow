@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Photo Crow Inbox",
+  "description": "__MSG_description__",
+  "default_locale": "ru",
+  "version": "1.0.1",
+  "minimum_chrome_version": "127",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1jFAHQo9jOuPI+MRu4q0gykQ8A2rkpsy756n01wHmWsVwF4rZYErp1FZD2KrCVo6cveDkMRpHxdXItOK4mR1FyZIJ1mjuNH+s3AgZvvTWqsON/wE6SzxGoJ1q9KwOuvCu7FLMfGvI+Bc+b6Atw6jJlT/zb0eUnRALZfmQ0Z7Xo7HuH+0HBaN+x01mcK3FK8CQnxwQ0biFWHhPKfS1C69Qtc4blrKzlH3r9HyKFnlC/GYQ15Q4zk31rlj/er6XtGMKSc1uwWTQo1vKzwKEaBba8iaBRPWVFLIAcvD5QKvikBNRHNjTD8MPEqEnXwYkczJ6Fh5TTY1I9aPpNpp5raGIwIDAQAB",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "content_scripts": [{
+    "matches": ["https://*/*", "http://*/*"],
+    "js": ["i18n.js", "sites.js", "content.js"],
+    "run_at": "document_start"
+  }],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": {
+    "default_title": "Photo Crow Inbox",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "content_security_policy": { "extension_pages": "default-src 'self'; img-src 'self' https: http: data:; connect-src http://127.0.0.1:*; object-src 'none'; base-uri 'none'" }
+}

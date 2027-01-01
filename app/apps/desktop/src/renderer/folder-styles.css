@@ -1,0 +1,115 @@
+.folder-style-trigger,
+.folder-style-popup button {
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  border-radius: 5px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.folder-style-trigger {
+  flex: 0 0 20px;
+  height: 22px;
+}
+
+.folder-style-trigger:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.folder-style-trigger:enabled:hover,
+.folder-style-popup button:hover {
+  background: var(--surface-elevated);
+}
+
+.folder-style-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 252px;
+  max-height: calc(100vh - 16px);
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 32%);
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.folder-style-popup::backdrop {
+  background: transparent;
+}
+
+.folder-style-popup header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 3px 8px 7px;
+}
+
+.folder-style-popup strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.folder-style-popup header button {
+  padding: 4px 6px;
+  color: var(--accent-text);
+}
+
+.folder-icon-grid,
+.folder-color-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.folder-icon-grid button {
+  height: 30px;
+}
+
+.folder-icon-grid button[aria-pressed=true] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-text);
+}
+
+.folder-color-grid {
+  grid-template-columns: repeat(10, 1fr);
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 9px;
+  padding-top: 9px;
+}
+
+.folder-color-grid button {
+  height: 23px;
+}
+
+.folder-color-grid span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+  border: 1px solid;
+}
+
+.folder-color-grid button:not(:first-child) span {
+  border: 0;
+  background-image: none;
+}
+
+.folder-color-grid button[aria-pressed=true] span {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.folder-style-error {
+  color: var(--text-primary);
+  padding: 6px;
+}

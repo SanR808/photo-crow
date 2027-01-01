@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-text="batchTitle"></title>
+  <link rel="stylesheet" href="batch.css">
+  <script src="i18n.js"></script>
+  <script type="module" src="batch.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" alt="" width="28" height="28">
+    <strong data-text="appTitle"></strong>
+  </header>
+  <p id="status" role="alert"></p>
+  <main hidden>
+    <h1 data-text="batchTitle"></h1>
+    <p id="page" dir="auto"></p>
+    <div class="controls">
+      <div class="choices">
+        <div class="vault">
+          <span data-text="library"></span>
+          <strong id="vault" dir="auto"></strong>
+        </div>
+        <label>
+          <span data-text="folder"></span>
+          <select id="folder"></select>
+        </label>
+        <label>
+          <span data-text="batchThreshold"></span>
+          <span class="size"><input id="threshold" type="number" min="400" value="400" required aria-describedby="minimum">
+            <span data-text="batchPixels"></span>
+          </span>
+          <small id="minimum" data-text="batchMinimum" hidden></small>
+        </label>
+      </div>
+      <div class="actions">
+        <strong id="count" role="status"></strong>
+        <progress id="progress" aria-labelledby="count" hidden></progress>
+        <button id="retry" data-text="batchRetry" hidden></button>
+        <button id="start" data-text="batchSave"></button>
+        <button id="cancel" data-text="batchStop" hidden></button>
+      </div>
+    </div>
+    <p id="summary" role="status"></p>
+    <p class="note"><span id="hint" data-text="batchHint"></span> <strong id="limit" data-text="BATCH_LIMIT" hidden></strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th class="pick"><label><input id="all" type="checkbox"><span class="sr" data-text="batchSelectAll"></span></label></th>
+          <th class="name" data-text="batchFile"></th>
+          <th class="size-col" data-text="batchSize"></th>
+          <th class="version-col" data-text="batchVersion"></th>
+          <th data-text="batchResult"></th>
+        </tr>
+      </thead>
+      <tbody id="items"></tbody>
+    </table>
+    <p id="empty" data-text="batchFiltered" hidden></p>
+  </main>
+  <template id="row">
+    <tr class="item">
+      <td class="pick"><input type="checkbox"></td>
+      <td class="name-cell">
+        <div class="file-cell">
+          <img class="thumb" width="56" height="56" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <div class="file-meta">
+            <label class="file" dir="auto"></label>
+            <span class="host"></span>
+          </div>
+        </div>
+      </td>
+      <td class="dimensions"></td>
+      <td><span class="version"></span><span class="format"></span></td>
+      <td><strong class="outcome"></strong><span class="reason"></span></td>
+    </tr>
+  </template>
+</body>
+</html>

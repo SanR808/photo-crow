@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title data-text="appTitle"></title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="i18n.js"></script>
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" alt="" width="24" height="24">
+    <strong data-text="appTitle"></strong>
+    <button id="refresh" data-text="refresh" disabled></button>
+  </header>
+  <div id="connection" role="status"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <form id="pair" hidden>
+    <h1 data-text="connect"></h1>
+    <p data-text="instructions"></p>
+    <label><span data-text="code"></span><input id="code" type="password" required autocomplete="off" spellcheck="false" maxlength="40"></label>
+    <button class="primary" data-text="pair"></button>
+  </form>
+  <section id="target" hidden>
+    <small data-text="library"></small><h1 id="vault"></h1>
+    <button id="batch" data-text="batchOpen" hidden></button>
+  </section>
+  <form id="save" hidden>
+    <label><span data-text="link"></span><input id="url" type="url" required autocomplete="off" spellcheck="false" placeholder="https://" maxlength="4096"></label>
+    <p id="page" hidden></p>
+    <label for="folder" data-text="folder"></label>
+    <div class="folder-row">
+      <select id="folder"></select>
+      <input id="pin" type="button" aria-describedby="hint">
+    </div>
+    <p id="hint" data-text="hint"></p>
+    <details>
+      <summary data-text="details"></summary>
+      <label><span data-text="title"></span><input id="title" maxlength="200" autocomplete="off"></label>
+      <label><span data-text="author"></span><input id="author" maxlength="150" autocomplete="off"></label>
+      <label><span data-text="tag"></span><select id="tag"></select></label>
+    </details>
+    <button class="primary" id="submit"></button>
+  </form>
+  <section id="pending" hidden>
+    <p id="destination"></p>
+    <button class="primary" id="check"></button>
+    <button id="clear" data-text="clear"></button>
+  </section>
+  <button id="forget" data-text="forget" hidden></button>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[data-testid="inspector-multi"] .rating-row {
+  flex-wrap: wrap;
+}
+
+[data-testid="inspector-multi"] .rating-row [aria-pressed="true"] {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.repeat-actions .btn {
+  text-align: left;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.picker-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.picker-row .picker-item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.picker-row .btn-mini {
+  flex: none;
+}

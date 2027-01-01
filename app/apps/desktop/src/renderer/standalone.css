@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #101012;
+  color: #f1f1f4;
+  font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+#stage:active { cursor: grabbing; }
+
+#image {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+
+.handle {
+  position: fixed;
+  inset: 0 58px auto 0;
+  height: 32px;
+  app-region: drag;
+}
+
+#close, footer, #status:not(:empty) {
+  position: fixed;
+  border-radius: 12px;
+  background: rgba(26, 26, 29, .94);
+  box-shadow: 0 0 0 1px #ffffff20, 0 4px 16px #0004;
+}
+
+#close { top: 12px; right: 12px; }
+
+footer, #status {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+footer:not([hidden]) {
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+#status:not(:empty) {
+  bottom: 68px;
+  padding: 8px 12px;
+  color: #f28b82;
+}
+
+#status.review:not(:empty) { color: #87d6ac; }
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  min-width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+
+button:hover:enabled, #close:hover { background: #45454e; }
+button:focus-visible { outline: 2px solid #8ab4f8; }
+button:disabled { cursor: default; }
+
+svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#zoom {
+  width: 52px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#save {
+  margin-left: 4px;
+  padding: 0 12px;
+  white-space: nowrap;
+  color: #101218;
+  background: #8ab4f8;
+  font-weight: 600;
+}
+
+#save:hover:enabled { background: #a8c7fa; }
+#save:disabled { background: #87d6ac; }
+#save:focus-visible { outline-offset: 2px; }
+
+@media (width < 360px) {
+  footer:not([hidden]) { flex-wrap: wrap; justify-content: center; width: 172px; }
+  #save { margin: 4px 0 0; }
+  #status:not(:empty) { bottom: 110px; }
+}

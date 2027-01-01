@@ -1,0 +1,46 @@
+appId: local.photocrow.app
+productName: Photo Crow
+electronDist: node_modules/electron/dist
+asar: true
+npmRebuild: false
+files:
+  - out/**/*
+  - "!node_modules/better-sqlite3/{deps,src,build}/**/*"
+  - "!node_modules/@ffmpeg-installer/**/*"
+  - "!node_modules/@ffprobe-installer/**/*"
+asarUnpack:
+  - node_modules/better-sqlite3/prebuilds/*.node
+  - node_modules/sharp/**/*
+  - node_modules/@img/**/*
+extraResources:
+  - from: extension
+    to: extension
+    filter:
+      - "**/*"
+win:
+  target: nsis
+  icon: ../design/icons/photo-crow.ico
+  signExecutable: false
+  artifactName: Photo-Crow-${version}-Setup.${ext}
+mac:
+  target: [dmg, zip]
+  identity: "-"
+  hardenedRuntime: false
+  signIgnore: ["/tools/ffmpeg$"]
+  artifactName: Photo-Crow-${version}-mac-${arch}.${ext}
+  icon: ../design/icons/icns-base/icon_512x512@2x.png
+linux:
+  target: [AppImage, deb]
+  category: Graphics
+  artifactName: Photo-Crow-${version}-linux-${arch}.${ext}
+  icon: ../design/icons/icon-512.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: false
+  runAfterFinish: false
+  deleteAppDataOnUninstall: false
+  include: scripts/installer.nsh

@@ -1,0 +1,162 @@
+name: Photo Crow release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.0'
+      - name: Check tag and lockfile
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $lock = Get-Content package-lock.json -Raw | ConvertFrom-Json -AsHashtable
+          if ($version -notmatch '^\d+\.\d+\.\d+$' -or $env:GITHUB_REF_NAME -cne "v$version" -or
+              $lock.packages[''].version -ne $version) { throw 'Tag, package and lockfile must agree' }
+          "VERSION=$version" >> $env:GITHUB_ENV
+      - run: npm.cmd run repo:audit
+      - run: npm.cmd ci --ignore-scripts --no-audit --no-fund
+      - run: npm.cmd run runtime
+      - run: npm.cmd run check
+      - run: node --test scripts/packaging.test.mjs
+      # Skip postdist:win. It writes a private evidence snapshot using docs/HANDOFF.md.
+      - run: npm.cmd --ignore-scripts run dist:win
+      - run: npm.cmd run dist:win:portable
+      - run: npm.cmd run dist:ext:firefox
+      - name: Package exactly three Windows and browser downloads
+        run: |
+          $out = New-Item -ItemType Directory ../downloads
+          $base = "Photo-Crow-$env:VERSION"
+          Copy-Item -LiteralPath "../release/$base-Setup.exe", "dist/firefox/photo-crow.xpi" -Destination $out.FullName
+          $portable = @(Get-ChildItem .scratch -Directory -Filter 'portable-*')
+          if ($portable.Count -ne 1) { throw 'Expected a single portable build' }
+          $folder = Join-Path $portable[0].FullName win-unpacked
+          Get-Item -LiteralPath "$folder/Photo Crow.exe", "$folder/resources/app.asar"
+          [IO.Compression.ZipFile]::CreateFromDirectory($folder, "$($out.FullName)/$base-Portable.zip")
+          $files = @(Get-ChildItem $out.FullName -File | Sort-Object Name)
+          if ($files.Count -ne 3) { throw 'Unexpected asset count' }
+          foreach ($file in $files) {
+            if ($file.Length -eq 0) { throw "Empty asset $file" }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: downloads-windows
+          path: downloads/
+          if-no-files-found: error
+          compression-level: 0
+
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            platform: darwin
+            arch: arm64
+            script: dist:mac
+            hash: FFMPEG_DARWIN_ARM64_SHA256
+          - os: macos-15-intel
+            platform: darwin
+            arch: x64
+            script: dist:mac
+            hash: FFMPEG_DARWIN_X64_SHA256
+          - os: ubuntu-latest
+            platform: linux
+            arch: x64
+            script: dist:linux
+            hash: FFMPEG_LINUX_X64_SHA256
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    env:
+      TARGET: ${{ matrix.platform }}-${{ matrix.arch }}
+      PHOTO_CROW_HOMEPAGE: ${{ github.server_url }}/${{ github.repository }}
+      PHOTO_CROW_MAINTAINER: Photo Crow <${{ github.repository_owner }}@users.noreply.github.com>
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.15.0'
+      - name: Check native runner and prepare standalone FFmpeg
+        env:
+          EXPECTED: ${{ vars[matrix.hash] }}
+        run: |
+          test "$(node -p 'process.platform + "-" + process.arch')" = "$TARGET"
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]] || { echo "Missing SHA-256 for $TARGET"; exit 1; }
+          mkdir -p .scratch/tools
+          cd .scratch/tools
+          curl -fLsS --retry 3 "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.0/ffmpeg-$TARGET.gz" | gzip -dc > ffmpeg
+          echo "$EXPECTED  ffmpeg" | shasum -a 256 -c -
+          chmod 755 ffmpeg
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            codesign --force --sign - ffmpeg
+          fi
+          ./ffmpeg -v error -f lavfi -i color=size=32x32 -frames:v 1 -c:v libx264 -f null -
+      - run: npm ci --ignore-scripts --include=optional --no-audit --no-fund
+      - run: npm run runtime
+      - run: node --test scripts/packaging.test.mjs
+      - run: npm run ${{ matrix.script }}
+      - name: Collect only the two native packages
+        run: |
+          mkdir ../downloads
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            cp dist/darwin/*.dmg dist/darwin/*.zip ../downloads/
+          else
+            cp dist/linux/*.AppImage dist/linux/*.deb ../downloads/
+          fi
+          files=(../downloads/*)
+          test "${#files[@]}" = 2
+          for f in "${files[@]}"; do test -s "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: downloads-${{ env.TARGET }}
+          path: downloads/
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    needs: [windows, unix]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: downloads-*
+          merge-multiple: true
+          path: downloads
+      - name: Verify and publish downloads and SHA-256 manifest
+        working-directory: downloads
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="Photo-Crow-${GITHUB_REF_NAME#v}"
+          assets=("$base-Setup.exe" "$base-Portable.zip" photo-crow.xpi
+                  "$base-mac-arm64.dmg" "$base-mac-arm64.zip"
+                  "$base-mac-x64.dmg" "$base-mac-x64.zip"
+                  "$base-linux-x86_64.AppImage" "$base-linux-amd64.deb")
+          for file in "${assets[@]}"; do test -s "$file"; done
+          sha256sum "${assets[@]}" > SHA256SUMS.txt
+          sha256sum --check --strict SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Photo Crow $GITHUB_REF_NAME" --generate-notes \
+            "${assets[@]}" SHA256SUMS.txt
