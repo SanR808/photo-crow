@@ -33,7 +33,7 @@
 
 ## Why Zero Lock-in
 
-| | |
+| Principle | What it means |
 | --- | --- |
 | **Plain `YYYY/MM/` folders** | Originals stay untouched on disk - browse, back up or move them with any file manager. |
 | **Open SQLite & JSON** | Local SQLite database with full JSON export. Zero accounts, zero cloud dependency. |
