@@ -53,6 +53,12 @@
 !/design/icons/*.ico
 !/design/icons/*.png
 !/design/icons/icns-base/*.png
+!/design/guide/
+/design/guide/*
+!/design/guide/en/
+/design/guide/en/*
+!/design/guide/en/workspace.png
+!/design/guide/en/viewer.png
 
 !/docs/
 /docs/*

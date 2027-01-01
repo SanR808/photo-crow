@@ -44,11 +44,11 @@
   <tr>
     <td width="50%" align="center">
       <img src="design/guide/en/workspace.png" alt="Photo Crow workspace grid and folders" />
-      <sub><b>Workspace</b> — Grid, Justified &amp; Masonry layouts, OKLab color search, colored folders</sub>
+      <sub><b>Workspace</b>: Grid, Justified &amp; Masonry layouts, OKLab color search, colored folders</sub>
     </td>
     <td width="50%" align="center">
       <img src="design/guide/en/viewer.png" alt="Photo Crow Lightbox viewer" />
-      <sub><b>Artist Viewer</b> — Flip H/V, grayscale value check, pixel eyedropper, up to 6-up Compare</sub>
+      <sub><b>Artist Viewer</b>: Flip H/V, grayscale value check, pixel eyedropper, up to 6-up Compare</sub>
     </td>
   </tr>
 </table>
@@ -57,23 +57,23 @@
 
 | Area | Highlights |
 | --- | --- |
-| **Collect & Metadata** | Drag-and-drop folders, `Ctrl+V`, browser clipper, read-only Eagle `.library` import (images & video), EXIF/IPTC/XMP/PNG metadata, OneDrive hydration retries, Tumblr `.pnj`, bulk duplicate controls. |
+| **Collect & Metadata** | Drag-and-drop folders, `Ctrl+V` (images & files), browser clipper, read-only Eagle `.library` import (images & video), EXIF/IPTC/XMP/PNG metadata, OneDrive hydration retries, Tumblr `.pnj`, bulk duplicate controls. |
 | **Safe Move Mode** | Optional move-to-library sends verified external originals to the OS Recycle Bin only after SHA-256 check and SQLite commit. |
 | **Find & Filter** | Perceptual OKLab color search (`ΔE`), visual similarity, Smart Folders (`AND`/`OR`), instant search (`Ctrl+F`). |
-| **Study & Compare** | Up to 6 works side by side (`C`), Lightbox (`Space`), eyedropper (`I`), flip (`H`/`V`), Rec.709 grayscale (`G`). |
-| **Video & GIF** | Compact 2-row player with **Loop**, frame stepping (`[` / `]`), A–B loop, and frame copy (`Shift+C`). |
-| **Customize** | **21 remappable shortcuts** (`e.code`, layout-independent, conflict check), Dark / Light / OLED themes, OKLCH accents, optional card borders, 5 languages (`en`, `ru`, `ja`, `zh-CN`, `ko`). |
+| **Study & Compare** | Up to 6 works side by side (`C`), Lightbox (`Space`, Fit Width for long strips), native image copy (`Ctrl+C`), eyedropper (`I`), flip (`H`/`V`), Rec.709 grayscale (`G`). |
+| **Video & GIF** | Compact 2-row player with **Loop**, frame stepping (`[` / `]`), A-B loop, and frame copy (`Shift+C`). |
+| **Customize** | **25+ remappable shortcuts** (`e.code`, layout-independent, conflict check), Dark / Light / OLED themes, OKLCH accents, optional card borders, 5 UI languages (`en`, `ru`, `ja`, `zh-CN`, `ko`). |
 
-## Experimental Branch (v1.1 Preview)
+## Roadmap / In Development (v1.1)
 
-Photo Crow has two open tracks: **Stable (`v1.0.1`)** for daily use and **Experimental (`v1.1`)** for testing upcoming features early (use a test library first):
+Planned features currently being tested locally for the upcoming `v1.1` release:
 
-- **Reference Board (mini-PureRef)** - infinite canvas, dot grid, non-destructive crop, sticky notes, vector annotations, inline video, Always on Top.
-- **Image Pin & Video Timecode Notes** - clickable timeline markers + **Save Frame with Source Lineage**.
-- **Local Offline AI (`SigLIP 2` + `WD Tagger v3`)** - semantic search & tag suggestions via WebGPU/WASM (no Python, no cloud).
-- **Drop Folder**, **Zen Mode** & **Obsidian Integration** (`photocrow://` deep links + Markdown export).
+- **Reference Board (mini-PureRef):** infinite canvas, dot grid, non-destructive crop, sticky notes, vector annotations, inline video, Always on Top.
+- **Image Pin & Video Timecode Notes:** clickable timeline markers + **Save Frame with Source Lineage**.
+- **Local Offline AI (`SigLIP 2` + `WD Tagger v3`):** semantic search & tag suggestions via WebGPU/WASM (no Python, no cloud).
+- **Drop Folder**, **Zen Mode**, **Comics / Series Stacks** & **Obsidian Integration** (`photocrow://` deep links + Markdown export).
 
-*Both tracks are open-source under GPL-3.0. Mirror and optional tips are on [itch.io](https://sanr808.itch.io).*
+*Open-source under GPL-3.0. Mirror and optional tips are on [itch.io](https://sanr808.itch.io).*
 
 ## Install on Windows
 
@@ -87,15 +87,15 @@ Download `SHA256SUMS.txt` plus one Windows x64 package from **Releases** and [ve
 ### Experimental macOS and Linux packages
 
 <details>
-<summary>macOS (Apple Silicon / Intel) and Linux (AppImage / DEB) — community-tested CI builds</summary>
+<summary>macOS (Apple Silicon / Intel) and Linux (AppImage / DEB) - community-tested CI builds</summary>
 
 Verify SHA-256 (`shasum -a 256 <file>` on macOS, `sha256sum <file>` on Linux) and start with a test library:
 
-- **macOS** — `mac-arm64` (Apple Silicon) or `mac-x64` (Intel) DMG/ZIP. Ad-hoc signed without Apple notarization; if Gatekeeper blocks the app after copying to Applications, run:
+- **macOS:** `mac-arm64` (Apple Silicon) or `mac-x64` (Intel) DMG/ZIP. Ad-hoc signed without Apple notarization; if Gatekeeper blocks the app after copying to Applications, run:
   ```bash
   xattr -cr "/Applications/Photo Crow.app"
   ```
-- **Linux** — `x86_64.AppImage` (`chmod +x Photo-Crow-1.0.1-linux-x86_64.AppImage`) or `amd64.deb`.
+- **Linux:** `x86_64.AppImage` (`chmod +x Photo-Crow-1.0.1-linux-x86_64.AppImage`) or `amd64.deb`.
 
 </details>
 
@@ -104,10 +104,10 @@ Verify SHA-256 (`shasum -a 256 <file>` on macOS, `sha256sum <file>` on Linux) an
 <details>
 <summary>Optional browser extension (Chrome, Edge, Brave, Firefox, Zen)</summary>
 
-Open **Settings** (`Ctrl+,`) → **Clipper / Extension** → **Enable clipper**:
+Open **Settings** (`Ctrl+,`) -> **Clipper / Extension** -> **Enable clipper**:
 
-- **Chrome 127+ / Edge / Brave** — click **Open extension folder**, enable **Developer mode** in `chrome://extensions`, and click **Load unpacked**.
-- **Firefox 140+ / Zen** — download `photo-crow.xpi` from the release and load it via `about:debugging` → **This Firefox** → **Load Temporary Add-on**.
+- **Chrome 127+ / Edge / Brave:** click **Open extension folder**, enable **Developer mode** in `chrome://extensions`, and click **Load unpacked**.
+- **Firefox 140+ / Zen:** download `photo-crow.xpi` from the release and load it via `about:debugging` -> **This Firefox** -> **Load Temporary Add-on**.
 
 Click **Get pairing code**, enter it in the extension popup within 2 minutes, and hold `Alt` + right-click any web image to save it.
 
@@ -130,7 +130,7 @@ Compare all 64 hex characters against `SHA256SUMS.txt`.
 
 ## License & Trademarks
 
-Photo Crow source code is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+Photo Crow source code is licensed under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)).
 
 The **Photo Crow** name and crow logo remain the property of the author; forks or redistributions must use a distinct name and logo.
 
